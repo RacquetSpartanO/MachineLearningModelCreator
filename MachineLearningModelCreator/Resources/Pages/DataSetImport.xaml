@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MachineLearningModelCreator.Resources.Pages.DataSetImport"
+             BackgroundColor="{DynamicResource PrimaryC}"
+             NavigationPage.HasNavigationBar="False"
+             NavigationPage.HasBackButton="False">
+    <ContentPage.Resources>
+        <Color x:Key="LightPrimaryC" />
+        <Color x:Key="PrimaryC" />
+        <Color x:Key="DarkPrimaryC" />
+        <Color x:Key="LightSecondaryC" />
+        <Color x:Key="SecondaryC" />
+        <Color x:Key="DarkSecondaryC" />
+    </ContentPage.Resources>
+    <Grid>
+        <Grid
+            x:Name="CLoadingScreen"
+            Grid.ColumnSpan="3"
+            Grid.RowSpan="3"
+            BackgroundColor="{DynamicResource DarkPrimaryC}"
+            ZIndex="3">
+            <VerticalStackLayout
+                VerticalOptions="Center">
+                <ActivityIndicator
+                    IsRunning="True"
+                    Color="{DynamicResource LightPrimaryC}"/>
+                <Label
+                    Text="Navigating to Next Page..."
+                    TextColor="{DynamicResource LightPrimaryC}"
+                    HorizontalOptions="Center"
+                    FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Grid>
+        <VerticalStackLayout>
+            <Label
+                Text="1. IMPORT DATASET"
+                FontAttributes="Bold"
+                FontSize="36"
+                Margin="0,50,0,0"
+                HorizontalOptions="Center"/>
+            <Grid ColumnDefinitions="*,auto,*"
+              Margin="0,5,0,5"
+              Padding="20,20,20,20"
+              BackgroundColor="{DynamicResource DarkPrimaryC}">
+                <Border
+                    x:Name="DropBox"
+                    Stroke="{DynamicResource DarkSecondaryC}"
+                    StrokeShape="RoundRectangle 30"
+                    BackgroundColor="{DynamicResource SecondaryC}"
+                    StrokeThickness="5"
+                    HeightRequest="200"
+                    WidthRequest="400"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                    <Grid RowDefinitions="*,35,*">
+                        <Image
+                            x:Name="DropBoxImg"
+                            Source="dragdrop.png"
+                            Opacity="0.7"
+                            VerticalOptions="Center"
+                            Grid.Row="1"/>
+                        <Label
+                            x:Name="DropBoxLab"
+                            Text="Drag and drop your dataset here"
+                            FontAttributes="Bold"
+                            FontSize="18"
+                            TextColor="{DynamicResource DarkSecondaryC}"
+                            HorizontalOptions="Center"
+                            Grid.Row="2"/>
+                    </Grid>
+                    <Border.GestureRecognizers>
+                        <DropGestureRecognizer
+                            x:Name="DropGes"
+                            AllowDrop="True"
+                            DragLeave="DropGestureRecognizer_DragLeave"
+                            DragOver="DropGestureRecognizer_DragOver"
+                            Drop="DropGestureRecognizer_Drop"/>
+                        <TapGestureRecognizer
+                            Tapped="TapGestureRecognizer_Tapped"/>
+                        <PointerGestureRecognizer
+                            PointerEntered="PointerGestureRecognizer_PointerEntered"
+                            PointerExited="PointerGestureRecognizer_PointerExited"/>
+                    </Border.GestureRecognizers>
+                </Border>
+                <Label
+                    Text="OR"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    Grid.Column="1"/>
+                <VerticalStackLayout
+                    Grid.Column="2"
+                    Spacing="30"
+                    VerticalOptions="Center"
+                    HorizontalOptions="Center">
+                    <Label
+                        Text="Enter file location manually"
+                        FontSize="20"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"/>
+                    <Border
+                        Stroke="{DynamicResource DarkSecondaryC}"
+                        StrokeThickness="2"
+                        WidthRequest="350"
+                        StrokeShape="RoundRectangle 30">
+                        <Entry
+                            x:Name="FileLocEntry"
+                            FontSize="18"
+                            TextChanged="FileLocEntry_TextChanged"
+                            HorizontalTextAlignment="Center"
+                            PlaceholderColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource DarkSecondaryC}"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            HorizontalOptions="Fill"
+                            Placeholder="Enter file path">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup Name="States">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="White"/>
+                                                <Setter Property="TextColor" Value="{DynamicResource DarkSecondaryC}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </Entry>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+            <Grid
+                ColumnDefinitions="*,*"
+                Margin="0,40,0,0">
+                <Button
+                    x:Name="BackBtn"
+                    ImageSource="backarr.png"
+                    Padding="10"
+                    HeightRequest="100"
+                    WidthRequest="100"
+                    CornerRadius="100"
+                    BackgroundColor="{DynamicResource SecondaryC}"
+                    Clicked="BackBtn_Clicked"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                    <Button.GestureRecognizers>
+                        <PointerGestureRecognizer
+                            PointerEntered="PointerEnteredBtn"
+                            PointerExited="PointerExitedBtn"/>
+                    </Button.GestureRecognizers>
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroupList>
+                            <VisualStateGroup Name="States">
+                                <VisualState Name="Normal"/>
+                                <VisualState Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource LightSecondaryC}"/>
+                                        <Setter Property="WidthRequest" Value="110"/>
+                                        <Setter Property="CornerRadius" Value="50"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </VisualStateManager.VisualStateGroups>
+                </Button>
+                <ImageButton
+                    x:Name="ContinueBtn"
+                    Source="frontarr.png"
+                    Padding="10"
+                    HeightRequest="100"
+                    WidthRequest="100"
+                    CornerRadius="100"
+                    Grid.Column="1"
+                    BackgroundColor="{DynamicResource SecondaryC}"
+                    Clicked="ContinueBtn_Clicked"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                    <ImageButton.GestureRecognizers>
+                        <PointerGestureRecognizer
+                            PointerEntered="PointerEnteredBtn"
+                            PointerExited="PointerExitedBtn"/>
+                    </ImageButton.GestureRecognizers>
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroupList>
+                            <VisualStateGroup Name="States">
+                                <VisualState Name="Normal"/>
+                                <VisualState Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource LightSecondaryC}"/>
+                                        <Setter Property="WidthRequest" Value="110"/>
+                                        <Setter Property="CornerRadius" Value="50"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </VisualStateManager.VisualStateGroups>
+                </ImageButton>
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

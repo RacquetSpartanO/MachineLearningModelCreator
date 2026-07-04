@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MachineLearningModelCreator.Resources.Pages.CleanData"
+    BackgroundColor="{DynamicResource PrimaryC}"
+    NavigationPage.HasNavigationBar="False"
+    NavigationPage.HasBackButton="False">
+    <ContentPage.Resources>
+        <Color x:Key="LightPrimaryC" />
+        <Color x:Key="PrimaryC" />
+        <Color x:Key="DarkPrimaryC" />
+        <Color x:Key="LightSecondaryC" />
+        <Color x:Key="SecondaryC" />
+        <Color x:Key="DarkSecondaryC" />
+    </ContentPage.Resources>
+    <Grid
+        RowDefinitions="auto,*"
+        ColumnDefinitions="200,*,200">
+        <Label
+            Text="2. CLEAN DATASET"
+            FontAttributes="Bold"
+            FontSize="36"
+            Margin="0,50,0,0"
+            Grid.ColumnSpan="3"
+            HorizontalOptions="Center"/>
+        <Grid
+            x:Name="LoadingScreen"
+            Grid.ColumnSpan="3"
+            Grid.RowSpan="3"
+            BackgroundColor="{DynamicResource DarkPrimaryC}"
+            ZIndex="3">
+            <VerticalStackLayout
+                VerticalOptions="Center">
+                <ActivityIndicator
+                    IsRunning="True"
+                    Color="{DynamicResource LightPrimaryC}"/>
+                <Label
+                    x:Name="reasonLabel"
+                    Text="Setting Up Table..."
+                    TextColor="{DynamicResource LightPrimaryC}"
+                    HorizontalOptions="Center"
+                    FontAttributes="Bold"/>
+                <Label
+                    x:Name="TimerLabel"
+                    Text="Elapsed time - 00:00"
+                    TextColor="{DynamicResource LightPrimaryC}"
+                    HorizontalOptions="Center"
+                    FontAttributes="Bold"/>
+                <ImageButton
+                    x:Name="LoadingContinueBtn"
+                    Source="frontarr.png"
+                    Padding="10"
+                    HeightRequest="100"
+                    WidthRequest="100"
+                    CornerRadius="100"
+                    Margin="25"
+                    BackgroundColor="{DynamicResource SecondaryC}"
+                    Clicked="ContinueBtn_Clicked"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroupList>
+                            <VisualStateGroup Name="States">
+                                <VisualState Name="Normal"/>
+                                <VisualState Name="PointerOver">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{DynamicResource LightSecondaryC}"/>
+                                        <Setter Property="WidthRequest" Value="110"/>
+                                        <Setter Property="CornerRadius" Value="50"/>
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </VisualStateManager.VisualStateGroups>
+                </ImageButton>
+            </VerticalStackLayout>
+        </Grid>
+        <Grid
+            x:Name="CSVName"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Grid.RowSpan="2"
+            ZIndex="1">
+            <Border
+                Stroke="{DynamicResource DarkSecondaryC}"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 30"
+                HeightRequest="600"
+                WidthRequest="400"
+                Background="{DynamicResource PrimaryC}">
+                <VerticalStackLayout
+                    Padding="40,20,40,20"
+                    VerticalOptions="Center">
+                    <Border
+                        Stroke="{DynamicResource DarkSecondaryC}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 30"
+                        HeightRequest="50">
+                        <Entry
+                            x:Name="CsvNamer"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            TextChanged="CsvNamer_TextChanged"
+                            PlaceholderColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource DarkSecondaryC}"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            HorizontalOptions="Fill"
+                            Placeholder="Enter new CSV file name">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup Name="States">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="White"/>
+                                                <Setter Property="TextColor" Value="{DynamicResource DarkSecondaryC}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </Entry>
+                    </Border>
+                    <Border
+                        StrokeShape="RoundRectangle 30"
+                        Margin="0,20,0,0"
+                        WidthRequest="200"
+                        HeightRequest="50">
+                        <Button
+                            x:Name="Saver"
+                            Clicked="Saver_Clicked"
+                            BackgroundColor="Gray"
+                            Text="SAVE"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            IsEnabled="False"
+                            TextColor="{DynamicResource DarkSecondaryC}">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </Border>
+                    <Border
+                        StrokeShape="RoundRectangle 30"
+                        Margin="0,20,0,0"
+                        WidthRequest="200"
+                        HeightRequest="50">
+                        <Button
+                            x:Name="OverWriter"
+                            Clicked="OverWriter_Clicked"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            Text="OVERWRITE"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            TextColor="{DynamicResource DarkSecondaryC}">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </Border>
+                    <Border
+                        StrokeShape="RoundRectangle 30"
+                        Margin="0,20,0,0"
+                        WidthRequest="200"
+                        HeightRequest="50">
+                        <Button
+                            x:Name="Backer"
+                            Clicked="Backer_Clicked"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            Text="BACK"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            TextColor="{DynamicResource DarkSecondaryC}">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <Grid
+            x:Name="DeleteConfirm"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Grid.RowSpan="2"
+            ZIndex="1">
+            <Border
+                Stroke="{DynamicResource DarkSecondaryC}"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 30"
+                HeightRequest="600"
+                WidthRequest="400"
+                Background="{DynamicResource PrimaryC}">
+                <VerticalStackLayout
+                    Padding="40,20,40,20"
+                    VerticalOptions="Center">
+                    <Label
+                        x:Name="DeleteMessage"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource LightSecondaryC}"
+                        HorizontalOptions="Center"/>
+                    <Border
+                        StrokeShape="RoundRectangle 30"
+                        Margin="0,20,0,0"
+                        WidthRequest="200"
+                        HeightRequest="50">
+                        <Button
+                            x:Name="ConfirmBtn"
+                            Clicked="ConfirmBtn_Clicked"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            Text="CONFIRM"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            TextColor="{DynamicResource DarkSecondaryC}">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </Border>
+                    <Border
+                        StrokeShape="RoundRectangle 30"
+                        Margin="0,20,0,0"
+                        WidthRequest="200"
+                        HeightRequest="50">
+                        <Button
+                            x:Name="CANCELBtn"
+                            Clicked="CANCELBtn_Clicked"
+                            BackgroundColor="Red"
+                            Text="CANCEL"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            TextColor="{DynamicResource DarkSecondaryC}">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <Grid
+            x:Name="OutliersEntry"
+            Grid.Column="0"
+            Grid.ColumnSpan="3"
+            Grid.RowSpan="2"
+            ZIndex="1">
+            <Border
+                Stroke="{DynamicResource DarkSecondaryC}"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 30"
+                HeightRequest="600"
+                WidthRequest="400"
+                Background="{DynamicResource PrimaryC}">
+                <VerticalStackLayout
+                    Padding="40,20,40,20"
+                    VerticalOptions="Center">
+                    <Border
+                        Stroke="{DynamicResource DarkSecondaryC}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 30"
+                        HeightRequest="50"
+                        Margin="0,0,0,5">
+                        <Entry
+                            x:Name="LowerLimit"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            TextChanged="LowerLimit_TextChanged"
+                            PlaceholderColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource DarkSecondaryC}"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            HorizontalOptions="Fill"
+                            Placeholder="Set Lower Limit">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup Name="States">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="White"/>
+                                                <Setter Property="TextColor" Value="{DynamicResource DarkSecondaryC}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </Entry>
+                    </Border>
+                    <Border
+                        Stroke="{DynamicResource DarkSecondaryC}"
+                        StrokeThickness="1"
+                        StrokeShape="RoundRectangle 30"
+                        HeightRequest="50"
+                        Margin="0,5,0,0">
+                        <Entry
+                            x:Name="UpperLimit"
+                            FontSize="18"
+                            HorizontalTextAlignment="Center"
+                            TextChanged="UpperLimit_TextChanged"
+                            PlaceholderColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource DarkSecondaryC}"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            HorizontalOptions="Fill"
+                            Placeholder="Set Upper Limit">
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup Name="States">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="Focused">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="White"/>
+                                                <Setter Property="TextColor" Value="{DynamicResource DarkSecondaryC}"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </Entry>
+                    </Border>
+                    <Border
+                        StrokeShape="RoundRectangle 30"
+                        Margin="0,20,0,0"
+                        WidthRequest="200"
+                        HeightRequest="50">
+                        <Button
+                            x:Name="OConfirmBtn"
+                            Clicked="OConfirmBtn_Clicked"
+                            BackgroundColor="Gray"
+                            IsEnabled="False"
+                            Text="CONFIRM"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            TextColor="{DynamicResource DarkSecondaryC}">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </Border>
+                    <Border
+                        StrokeShape="RoundRectangle 30"
+                        Margin="0,20,0,0"
+                        WidthRequest="200"
+                        HeightRequest="50">
+                        <Button
+                            x:Name="OCANCELBtn"
+                            Clicked="OCANCELBtn_Clicked"
+                            BackgroundColor="Red"
+                            Text="CANCEL"
+                            FontAttributes="Bold"
+                            FontSize="20"
+                            TextColor="{DynamicResource DarkSecondaryC}">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <Button
+            x:Name="BackBtn"
+            ImageSource="backarr.png"
+            Padding="10"
+            HeightRequest="100"
+            WidthRequest="100"
+            CornerRadius="100"
+            Grid.Column="0"
+            Grid.RowSpan="2"
+            Margin="25"
+            BackgroundColor="{DynamicResource SecondaryC}"
+            Clicked="BackBtn_Clicked"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="States">
+                        <VisualState Name="Normal"/>
+                        <VisualState Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{DynamicResource LightSecondaryC}"/>
+                                <Setter Property="WidthRequest" Value="110"/>
+                                <Setter Property="CornerRadius" Value="50"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </VisualStateManager.VisualStateGroups>
+        </Button>
+        <ImageButton
+            x:Name="ContinueBtn"
+            Source="frontarr.png"
+            Padding="10"
+            HeightRequest="100"
+            WidthRequest="100"
+            CornerRadius="100"
+            Grid.Column="2"
+            Grid.RowSpan="2"
+            Margin="25"
+            BackgroundColor="{DynamicResource SecondaryC}"
+            Clicked="ContinueBtn_Clicked"
+            HorizontalOptions="Center"
+            VerticalOptions="Center">
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroupList>
+                    <VisualStateGroup Name="States">
+                        <VisualState Name="Normal"/>
+                        <VisualState Name="PointerOver">
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="{DynamicResource LightSecondaryC}"/>
+                                <Setter Property="WidthRequest" Value="110"/>
+                                <Setter Property="CornerRadius" Value="50"/>
+                            </VisualState.Setters>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </VisualStateManager.VisualStateGroups>
+        </ImageButton>
+        <ScrollView
+            Orientation="Vertical"
+            x:Name="MainCleanPage"
+            Grid.Column="1"
+            Grid.Row="1"
+            VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout>
+                <Border
+                    Margin="0,20,0,0"
+                    Stroke="{DynamicResource DarkSecondaryC}"
+                    StrokeThickness="3"
+                    StrokeShape="RoundRectangle 20"
+                    HeightRequest="400"
+                    WidthRequest="800"
+                    VerticalOptions="Start">
+                    <ScrollView
+                    Orientation="Horizontal">
+                        <CollectionView
+                            x:Name="RowContainer"
+                            CollectionView.ItemsSource="{Binding CollectionRow}"
+                            VerticalOptions="Start"
+                            VerticalScrollBarVisibility="Always"
+                            WidthRequest="1500">
+                            <CollectionView.ItemsLayout>
+                                <GridItemsLayout
+                                Orientation="Vertical"
+                                Span="{Binding Column}"/>
+                            </CollectionView.ItemsLayout>
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Border
+                                        Stroke="Black"
+                                        StrokeThickness="1"
+                                        HeightRequest="50"
+                                        BackgroundColor="{DynamicResource LightSecondaryC}"
+                                        VerticalOptions="Center"
+                                        HorizontalOptions="Center">
+                                        <Label
+                                            Text="{Binding .}"
+                                            TextColor="Black"
+                                            FontAttributes="Bold"
+                                            VerticalOptions="Center"
+                                            HorizontalOptions="Center"/>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </ScrollView>
+                </Border>
+                <Border
+                    Stroke="{DynamicResource DarkSecondaryC}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 30"
+                    WidthRequest="1000"
+                    Margin="0,10,0,10"
+                    BackgroundColor="{DynamicResource SecondaryC}">
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="auto,*">
+                        <BoxView Grid.Row="0" Grid.ColumnSpan="3" Color="{DynamicResource DarkSecondaryC}"/>
+                        <Label
+                            Text="FILL DATA ON EMPTY SPACE"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource LightSecondaryC}"
+                            Grid.Column="1"
+                            HorizontalOptions="Center"
+                            Margin="10"/>
+                        <Picker
+                            x:Name="ColumnName"
+                            Title="Choose Column"
+                            TitleColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource LightSecondaryC}"
+                            BackgroundColor="{DynamicResource DarkSecondaryC}"
+                            WidthRequest="200"
+                            Grid.Row="1"
+                            Margin="0,10,0,10"
+                            SelectedIndexChanged="ColumnName_SelectedIndexChanged"/>
+                        <Picker
+                            x:Name="DataTypecn"
+                            Title="Choose Data Type"
+                            TitleColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource LightSecondaryC}"
+                            BackgroundColor="{DynamicResource DarkSecondaryC}"
+                            Grid.Column="1"
+                            WidthRequest="200"
+                            Grid.Row="1"
+                            Margin="0,10,0,10"
+                            SelectedIndexChanged="DataTypecn_SelectedIndexChanged">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Text</x:String>
+                                    <x:String>Integer</x:String>
+                                    <x:String>Float</x:String>
+                                    <x:String>Date</x:String>
+                                    <x:String>Boolean</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                        <Picker
+                            x:Name="FillType"
+                            Title="Fill Data Type"
+                            TitleColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource LightSecondaryC}"
+                            BackgroundColor="{DynamicResource DarkSecondaryC}"
+                            Grid.Column="2"
+                            WidthRequest="200"
+                            Grid.Row="1"
+                            Margin="0,10,0,10"
+                            SelectedIndexChanged="FillType_SelectedIndexChanged"/>
+                    </Grid>
+                </Border>
+                <Border
+                    Stroke="{DynamicResource DarkSecondaryC}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 30"
+                    WidthRequest="1000"
+                    Margin="0,10,0,10"
+                    BackgroundColor="{DynamicResource SecondaryC}"> 
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="auto,*,*">
+                        <BoxView Grid.Row="0" Grid.ColumnSpan="3" Color="{DynamicResource DarkSecondaryC}"/>
+                        <Label
+                            Text="DELETE RECORDS"
+                            FontSize="18"
+                            FontAttributes="Bold"
+                            TextColor="{DynamicResource LightSecondaryC}"
+                            Grid.Column="1"
+                            HorizontalOptions="Center"
+                            Margin="10"/>
+                        <Picker
+                            x:Name="DeleteColumnName"
+                            Title="Delete Basis on"
+                            TitleColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource LightSecondaryC}"
+                            BackgroundColor="{DynamicResource DarkSecondaryC}"
+                            WidthRequest="200"
+                            Grid.Row="1"
+                            Margin="0,10,0,10"
+                            SelectedIndexChanged="DeleteColumnName_SelectedIndexChanged"/>
+                        <Picker
+                            x:Name="DeleteReason"
+                            Title="Delete Record if"
+                            TitleColor="{DynamicResource DarkSecondaryC}"
+                            TextColor="{DynamicResource LightSecondaryC}"
+                            BackgroundColor="{DynamicResource DarkSecondaryC}"
+                            WidthRequest="200"
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Margin="0,10,0,10"
+                            SelectedIndexChanged="DeleteReason_SelectedIndexChanged">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Empty</x:String>
+                                    <x:String>Repeated</x:String>
+                                    <x:String>Outliers</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                        <Border
+                            StrokeShape="RoundRectangle 30"
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            WidthRequest="200"
+                            HeightRequest="60">
+                            <Button
+                                x:Name="DeleteRow"
+                                Clicked="DeleteRow_Clicked"
+                                BackgroundColor="Red"
+                                Text="DELETE ROW"
+                                FontAttributes="Bold"
+                                FontSize="20"
+                                TextColor="DarkRed">
+                                <Button.GestureRecognizers>
+                                    <PointerGestureRecognizer   
+                                        PointerEntered="PointerEnteredBtn"
+                                        PointerExited="PointerExitedBtn"/>
+                                </Button.GestureRecognizers>
+                            </Button>
+                        </Border>
+                    </Grid>
+                </Border>
+                <HorizontalStackLayout
+                    HorizontalOptions="Center"
+                    Spacing="10">
+                    <Grid
+                        ColumnDefinitions="120">
+                        <ImageButton
+                            x:Name="ResetBtn"
+                            Source="reset.png"
+                            Padding="15"
+                            HeightRequest="100"
+                            WidthRequest="100"
+                            CornerRadius="100"
+                            Grid.Column="1"
+                            BackgroundColor="Red"
+                            Clicked="ResetBtn_Clicked"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <ImageButton.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerGestureRecognizer_PointerEntered"
+                                    PointerExited="PointerGestureRecognizer_PointerExited"/>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </ImageButton.GestureRecognizers>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup Name="States">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="#FF4040"/>
+                                                <Setter Property="WidthRequest" Value="110"/>
+                                                <Setter Property="CornerRadius" Value="50"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </ImageButton>
+                    </Grid>
+                    <Grid
+                        ColumnDefinitions="120">
+                        <ImageButton
+                            x:Name="ReBtn"
+                            Source="loop.png"
+                            Padding="15"
+                            HeightRequest="100"
+                            WidthRequest="100"
+                            CornerRadius="100"
+                            Grid.Column="1"
+                            BackgroundColor="{DynamicResource SecondaryC}"
+                            Clicked="ReBtn_Clicked"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center">
+                            <ImageButton.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerGestureRecognizer_PointerExited"
+                                    PointerExited="PointerGestureRecognizer_PointerEntered"/>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </ImageButton.GestureRecognizers>
+                            <VisualStateManager.VisualStateGroups>
+                                <VisualStateGroupList>
+                                    <VisualStateGroup Name="States">
+                                        <VisualState Name="Normal"/>
+                                        <VisualState Name="PointerOver">
+                                            <VisualState.Setters>
+                                                <Setter Property="BackgroundColor" Value="{DynamicResource LightSecondaryC}"/>
+                                                <Setter Property="WidthRequest" Value="110"/>
+                                                <Setter Property="CornerRadius" Value="50"/>
+                                            </VisualState.Setters>
+                                        </VisualState>
+                                    </VisualStateGroup>
+                                </VisualStateGroupList>
+                            </VisualStateManager.VisualStateGroups>
+                        </ImageButton>
+                    </Grid>
+                </HorizontalStackLayout>
+                <Border
+                    StrokeShape="RoundRectangle 30"
+                    Margin="0,20,0,0"
+                    WidthRequest="200"
+                    HeightRequest="60">
+                    <Button
+                        x:Name="SaveCSV"
+                        Clicked="SaveCSV_Clicked"
+                        BackgroundColor="{DynamicResource SecondaryC}"
+                        Text="SAVE AS CSV"
+                        FontAttributes="Bold"
+                        FontSize="20"
+                        TextColor="{DynamicResource DarkSecondaryC}">
+                        <Button.GestureRecognizers>
+                            <PointerGestureRecognizer
+                                PointerEntered="PointerEnteredBtn"
+                                PointerExited="PointerExitedBtn"/>
+                        </Button.GestureRecognizers>
+                    </Button>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,101 @@
+Order_ID,Customer_Name,Product_Category,Quantity,Unit_Price,Total_Amount,Order_Date,Status,Region,Is_Member
+1001,Fiona Gallagher,,2,245.79,491.58,2024-01-01,Shipped,South,No
+1002,George Miller,Books,,19.27,19.27,2024-01-02,Cancelled,East,Yes
+1003,Paul Rudd,Sports,,383.31,766.62,2024-01-02,Cancelled,North,Yes
+1004,Jane Smith,Sports,5,168.46,842.3,2024-01-03,Delivered,North,No
+1005,Riley Reid,Books,,345.25,345.25,2024-01-03,Shipped,West,No
+1006,Julia Roberts,Electronics,5,119.58,597.9,2024-01-04,Cancelled,North,No
+1007,Quinn Fabray,Sports,,452.83,905.66,2024-01-04,Delivered,South,Yes
+1008,Jane Smith,Beauty,3,209.63,628.89,2024-01-05,Processing,North,Yes
+1009,Oscar Isaac,Sports,,454.83,1364.49,2024-01-05,Delivered,South,No
+1010,Hannah Abbott,Home Decor,3,330.65,991.95,2024-01-06,Delivered,North,No
+1011,Riley Reid,,3,370.46,1111.38,2024-01-06,Processing,West,No
+1012,Julia Roberts,Beauty,,379.03,379.03,2024-01-07,Processing,West,Yes
+1013,Fiona Gallagher,Home Decor,4,166.95,667.8,2024-01-07,Processing,East,No
+1014,Oscar Isaac,Clothing,2,91.03,182.06,2024-01-08,Cancelled,North,No
+1015,Fiona Gallagher,Sports,,410.14,410.14,2024-01-08,Delivered,South,Yes
+1016,Paul Rudd,Beauty,1,487.18,487.18,2024-01-09,Shipped,South,Yes
+1017,George Miller,,1,389.67,389.67,2024-01-09,Delivered,East,No
+1018,Ian Wright,Clothing,5,216.72,1083.6,2024-01-10,Processing,North,No
+1019,Bob Johnson,Beauty,1,410.33,410.33,2024-01-10,Processing,South,Yes
+1020,Hannah Abbott,,,41.72,41.72,2024-01-11,Processing,East,No
+1021,Ian Wright,Home Decor,1,118.35,118.35,2024-01-11,Cancelled,North,No
+1022,Edward Norton,Home Decor,3,23.55,70.65,2024-01-12,Shipped,North,Yes
+1023,Quinn Fabray,,2,367.65,735.3,2024-01-12,Delivered,South,Yes
+1024,Alice Brown,Sports,4,397.04,1588.16,2024-01-13,Delivered,South,Yes
+1025,Quinn Fabray,Clothing,4,268.27,1073.08,2024-01-13,Shipped,East,Yes
+1026,Nina Simone,Home Decor,5,414.52,2072.6,2024-01-14,Processing,South,No
+1027,Nina Simone,Books,3,487.7,1463.1,2024-01-14,Shipped,East,Yes
+1028,Kevin Hart,Books,4,430.79,1723.16,2024-01-15,Delivered,South,No
+1029,Oscar Isaac,Clothing,1,490.86,490.86,2024-01-15,Shipped,East,Yes
+1030,Edward Norton,Books,4,490.37,1961.48,2024-01-16,Delivered,North,Yes
+1031,Quinn Fabray,Books,5,26.53,132.65,2024-01-16,Delivered,South,No
+1032,Oscar Isaac,,4,283.49,1133.96,2024-01-17,Shipped,South,No
+1033,Quinn Fabray,Beauty,3,143.53,430.59,2024-01-17,Processing,West,No
+1034,Alice Brown,Beauty,3,390.48,1171.44,2024-01-18,Shipped,North,Yes
+1035,Charlie Davis,Electronics,5,204.71,1023.55,2024-01-18,Delivered,East,Yes
+1036,Hannah Abbott,Clothing,2,197.52,395.04,2024-01-19,Cancelled,North,No
+1037,Kevin Hart,Beauty,4,315.29,1261.16,2024-01-19,Delivered,East,No
+1038,Nina Simone,Clothing,4,416.82,1667.28,2024-01-20,Cancelled,East,No
+1039,Paul Rudd,Electronics,2,468.63,937.26,2024-01-20,Cancelled,West,No
+1040,Ian Wright,Sports,3,63.79,191.37,2024-01-21,Delivered,North,No
+1041,Julia Roberts,Clothing,2,303.22,606.44,2024-01-21,Cancelled,North,No
+1042,George Miller,Sports,3,159.45,478.35,2024-01-22,Delivered,East,Yes
+1043,Kevin Hart,Books,4,311.6,1246.4,2024-01-22,Shipped,West,No
+1044,Hannah Abbott,Books,3,184.17,552.51,2024-01-23,Cancelled,West,No
+1045,Laura Palmer,Clothing,5,40.15,200.75,2024-01-23,Delivered,North,No
+1046,Charlie Davis,Home Decor,5,204.52,1022.6,2024-01-24,Delivered,West,Yes
+1047,Alice Brown,Clothing,4,399.52,1598.08,2024-01-24,Delivered,North,Yes
+1048,Quinn Fabray,Sports,4,499.95,1999.8,2024-01-25,Processing,South,Yes
+1049,Riley Reid,Clothing,1,214.18,214.18,2024-01-25,Shipped,East,No
+1050,Edward Norton,Home Decor,3,332.91,998.73,2024-01-26,Delivered,North,Yes
+1051,Riley Reid,Books,1,23.51,23.51,2024-01-26,Delivered,West,No
+1052,Fiona Gallagher,Books,4,363.76,1455.04,2024-01-27,Cancelled,South,Yes
+1053,Mike Tyson,Clothing,1,232.43,232.43,2024-01-27,Processing,North,Yes
+1054,Charlie Davis,Beauty,3,372.44,1117.32,2024-01-28,Delivered,South,No
+1055,Bob Johnson,Clothing,2,133.0,266.0,2024-01-28,Delivered,North,No
+1056,Edward Norton,Electronics,4,181.57,726.28,2024-01-29,Shipped,East,Yes
+1057,Diana Prince,Clothing,3,350.18,1050.54,2024-01-29,Processing,South,No
+1058,Hannah Abbott,Clothing,2,148.52,297.04,2024-01-30,Shipped,South,Yes
+1059,Julia Roberts,Sports,5,190.51,952.55,2024-01-30,Delivered,West,No
+1060,Hannah Abbott, Decor,5,368.01,1840.05,2024-01-31,Cancelled,North,Yes
+1061,Riley Reid,Books,1,92.23,92.23,2024-01-31,Shipped,East,No
+1062,Julia Roberts,Books,1,198.18,198.18,2024-02-01,Delivered,South,Yes
+1063,Fiona Gallagher,Clothing,3,377.07,1131.21,2024-02-01,Cancelled,East,No
+1064,John Doe,Sports,5,373.7,1868.5,2024-02-02,Processing,South,No
+1065,Kevin Hart,Books,3,76.17,228.51,2024-02-02,Processing,East,No
+1066,Ian Wright,Clothing,5,114.84,574.2,2024-02-03,Processing,West,Yes
+1067,Kevin Hart,Books,3,410.94,1232.82,2024-02-03,Processing,South,No
+1068,John Doe,Clothing,5,238.17,1190.85,2024-02-04,Processing,East,Yes
+1069,Riley Reid,Home Decor,4,439.52,1758.08,2024-02-04,Shipped,West,No
+1070,Hannah Abbott,Books,3,61.76,185.28,2024-02-05,Cancelled,North,Yes
+1071,Alice Brown,Electronics,2,310.28,620.56,2024-02-05,Delivered,East,No
+1072,Quinn Fabray,Home Decor,3,411.79,1235.37,2024-02-06,Processing,North,No
+1073,Paul Rudd,Home Decor,3,191.42,574.26,2024-02-06,Cancelled,South,Yes
+1074,Laura Palmer,Sports,3,458.98,1376.94,2024-02-07,Processing,East,Yes
+1075,Paul Rudd,Books,1,119.17,119.17,2024-02-07,Cancelled,West,Yes
+1076,Ian Wright,Sports,4,375.96,1503.84,2024-02-08,Processing,West,Yes
+1077,John Doe,Books,2,320.71,641.42,2024-02-08,Processing,West,No
+1078,Quinn Fabray,Beauty,3,180.31,540.93,2024-02-09,Cancelled,North,No
+1079,Ian Wright,Books,4,166.93,667.72,2024-02-09,Processing,South,Yes
+1080,Charlie Davis,Electronics,1,22.35,22.35,2024-02-10,Delivered,East,Yes
+1081,Riley Reid,Sports,4,473.97,1895.88,2024-02-10,Delivered,South,Yes
+1082,Fiona Gallagher,Beauty,5,19.85,99.25,2024-02-11,Delivered,West,Yes
+1083,Charlie Davis,Beauty,1,355.71,355.71,2024-02-11,Shipped,South,Yes
+1084,Edward Norton,Books,5,322.6,1613.0,2024-02-12,Shipped,South,Yes
+1085,Ian Wright,Sports,1,230.67,230.67,2024-02-12,Shipped,South,No
+1086,John Doe,Beauty,3,169.93,509.79,2024-02-13,Delivered,West,Yes
+1087,Hannah Abbott,Electronics,3,475.4,1426.2,2024-02-13,Cancelled,North,No
+1088,Kevin Hart,Clothing,4,244.48,977.92,2024-02-14,Cancelled,East,Yes
+1089,Jane Smith,Books,5,418.3,2091.5,2024-02-14,Processing,East,Yes
+1090,Jane Smith,Books,3,264.41,793.23,2024-02-15,Cancelled,East,Yes
+1091,Charlie Davis,Books,1,176.53,176.53,2024-02-15,Cancelled,South,No
+1092,Paul Rudd,Beauty,4,407.06,1628.24,2024-02-16,Cancelled,East,Yes
+1093,Quinn Fabray,Sports,5,201.21,1006.05,2024-02-16,Delivered,West,Yes
+1094,Oscar Isaac,Clothing,3,222.2,666.6,2024-02-17,Shipped,South,No
+1095,George Miller,Sports,3,423.2,1269.6,2024-02-17,Shipped,South,Yes
+1096,Kevin Hart,Clothing,2,498.21,996.42,2024-02-18,Shipped,South,Yes
+1097,Edward Norton,Electronics,2,10.56,21.12,2024-02-18,Delivered,East,Yes
+1098,Jane Smith,Electronics,2,232.82,465.64,2024-02-19,Cancelled,West,No
+1099,Laura Palmer,Beauty,3,155.6,466.8,2024-02-19,Cancelled,North,Yes
+1100,Jane Smith,Books,3,108.04,324.12,,Shipped,East,Yes

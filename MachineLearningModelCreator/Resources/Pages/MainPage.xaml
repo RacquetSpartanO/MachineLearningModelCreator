@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MachineLearningModelCreator.MainPage"
+             BackgroundColor="{DynamicResource PrimaryC}"
+             Title="Entry Page">
+    <ContentPage.Resources>
+        <Color x:Key="LightPrimaryC" />
+        <Color x:Key="PrimaryC" />
+        <Color x:Key="DarkPrimaryC" />
+        <Color x:Key="LightSecondaryC" />
+        <Color x:Key="SecondaryC" />
+        <Color x:Key="DarkSecondaryC" />
+    </ContentPage.Resources>
+    <ContentPage.ToolbarItems>
+        <ToolbarItem
+            Text="Settings"
+            IconImageSource="settings.png"
+            Order="Primary"
+            Priority="0"
+            Clicked="ToolbarItem_Clicked"/>
+    </ContentPage.ToolbarItems>
+    <Grid>
+        <Grid
+            x:Name="SettingsPage"
+            IsVisible="False"
+            ZIndex="1">
+            <Border
+                x:Name="SettingsLayout"
+                Stroke="{DynamicResource DarkSecondaryC}"
+                StrokeThickness="2"
+                StrokeShape="RoundRectangle 30"
+                HeightRequest="400"
+                WidthRequest="500"
+                BackgroundColor="{DynamicResource PrimaryC}">
+                <VerticalStackLayout
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                    <Label
+                        Text="SETTINGS"
+                        FontAttributes="Bold"
+                        TextColor="White"
+                        FontSize="36"
+                        HorizontalOptions="Center"/>
+                    <Picker
+                        Title="Select Primary Color"
+                        x:Name="PrimCSelect"
+                        HorizontalTextAlignment="Center"
+                        HorizontalOptions="Center"
+                        FontSize="18"
+                        SelectedIndexChanged="CSelect_SelectedIndexChanged"
+                        TitleColor="{DynamicResource SecondaryC}"
+                        TextColor="{StaticResource SecondaryC}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Wine Red</x:String>
+                                <x:String>Sea Blue</x:String>
+                                <x:String>Violent Violet</x:String>
+                                <x:String>Sparkling Yellow</x:String>
+                                <x:String>Earthy Green</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Picker
+                        Title="Select Secondary Color"
+                        x:Name="SeconCSelect"
+                        HorizontalTextAlignment="Center"
+                        HorizontalOptions="Center"
+                        FontSize="18"
+                        SelectedIndexChanged="CSelect_SelectedIndexChanged"
+                        TitleColor="{DynamicResource SecondaryC}"
+                        TextColor="{StaticResource SecondaryC}">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Wine Red</x:String>
+                                <x:String>Sea Blue</x:String>
+                                <x:String>Violent Violet</x:String>
+                                <x:String>Sparkling Yellow</x:String>
+                                <x:String>Earthy Green</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <HorizontalStackLayout
+                        Padding="10"
+                        Spacing="20">
+                        <Button
+                            Text="Save and Close"
+                            x:Name="SaCBtn"
+                            CornerRadius="20"
+                            WidthRequest="180"
+                            Clicked="SaCBtn_Clicked">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                        <Button
+                            Text="Close"
+                            CornerRadius="20"
+                            WidthRequest="180"
+                            BackgroundColor="Red"
+                            Clicked="CBtn_Clicked">
+                            <Button.GestureRecognizers>
+                                <PointerGestureRecognizer
+                                    PointerEntered="PointerEnteredBtn"
+                                    PointerExited="PointerExitedBtn"/>
+                            </Button.GestureRecognizers>
+                        </Button>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+        <VerticalStackLayout
+            x:Name="MainLayout"
+            Padding="10"
+            Spacing="25"
+            VerticalOptions="Center"
+            HorizontalOptions="Center">
+            <Label
+                Text="MACHINE LEARNING MODEL CREATOR"
+                FontAttributes="Bold"
+                Margin="0,40,0,0"
+                FontSize="48"
+                Style="{StaticResource Headline}">
+            </Label>
+            <Label
+                Text="Created by AKIF"
+                Style="{StaticResource SubHeadline}"/>
+            <Button
+                x:Name="CtnBtn"
+                Text="START"
+                CornerRadius="25"
+                Margin="0,80,0,0"
+                MaximumWidthRequest="300"
+                BackgroundColor="{DynamicResource SecondaryC}"
+                TextColor="{DynamicResource DarkSecondaryC}"
+                FontAttributes="Bold"
+                FontSize="20"
+                Clicked="OnCounterClicked"
+                VerticalOptions="Fill"
+                HorizontalOptions="Fill">
+                <Button.GestureRecognizers>
+                    <PointerGestureRecognizer
+                        PointerEntered="PointerEnteredBtn"
+                        PointerExited="PointerExitedBtn"/>
+                </Button.GestureRecognizers>
+
+            </Button>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

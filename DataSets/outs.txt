@@ -1,0 +1,13 @@
+==================================================
+           PYTHON PIPELINE CRASH LOG              
+==================================================
+
+Error Type & Message:
+IndexError: list index out of range
+
+Detailed Stack Trace:
+Traceback (most recent call last):
+  File "D:\College\Learning\MachineLearningModelCreator\MachineLearningModelCreator\Resources\PythonDependencies\test.py", line 144, in <module>
+    plot.savefig(sys.argv[14])
+                 ~~~~~~~~^^^^
+IndexError: list index out of range
